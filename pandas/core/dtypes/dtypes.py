@@ -986,6 +986,10 @@ class DatetimeTZDtype(PandasExtensionDtype):
             unit = np.datetime_data(np_dtype)[0]
             unit = cast("TimeUnit", unit)
             return type(self)(unit=unit, tz=self.tz)
+        # Raise on tz mismatch rather than silently falling to object dtype
+        if all(isinstance(t, DatetimeTZDtype) for t in dtypes):
+            tzs = [getattr(t, "tz", None) for t in [self, *dtypes]]
+            raise TypeError(f"Cannot find common tz for DatetimeTZDtype: {tzs}")
         return super()._get_common_dtype(dtypes)
 
     @cache_readonly

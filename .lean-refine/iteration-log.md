@@ -14,3 +14,8 @@
 **Hypothesis:** Adding set-based overlap detection to _verify_integrity should promote column_coverage_partition from convention(1) to validated(2)
 **Change:** Added overlap check using set(all_mgr_locs) != len(all_mgr_locs) in managers.py:1122-1128
 **Result:** IES 0.5385 → 0.5641 (+0.0256). Matched expectations.
+
+## Iteration 4: Explicit dtype checks in na_value_for_dtype
+**Hypothesis:** Refactoring na_value_for_dtype to use is_integer_dtype/is_bool_dtype/is_float_dtype should be detected as validated(2)
+**Change:** Replaced dtype.kind dispatching with explicit type check functions in missing.py:631-646
+**Result:** IES 0.5641 → 0.5897 (+0.0256). Matched expectations.
