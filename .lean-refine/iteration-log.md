@@ -4,3 +4,8 @@
 **Hypothesis:** Adding bounds checking to Categorical._simple_new should promote codes_range from convention(1) to validated(2)
 **Change:** Added `codes.max() >= len(dtype.categories) or codes.min() < -1` check in _simple_new (categorical.py:383-389)
 **Result:** IES 0.5128 → 0.5385 (+0.0257), 7 insertions. Matched expectations — check now sees validation in _simple_new path.
+
+## Iteration 2: Masked array data/mask shape check in _simple_new
+**Hypothesis:** Adding shape validation in BaseMaskedArray._simple_new should promote masked_array_length from convention(1) to validated(2)
+**Change:** Added `values.shape != mask.shape` check in _simple_new (masked.py:140-144)
+**Result:** IES 0.5385 → 0.5385 (no change). Harness ceiling: init_match regex fails on multiline __init__ signature, so has_length_check stays False. Change is correct but harness can't detect the __init__ side of the invariant.

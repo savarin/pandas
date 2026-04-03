@@ -1118,6 +1118,14 @@ class BlockManager(libinternals.BlockManager, BaseBlockManager):
                 f"block items\n# manager items: {len(self.items)}, # "
                 f"tot_items: {tot_items}"
             )
+        # Check for overlapping or duplicate mgr_locs (column partition invariant)
+        all_mgr_locs: list[int] = []
+        for block in self.blocks:
+            all_mgr_locs.extend(block.mgr_locs)
+        if len(set(all_mgr_locs)) != len(all_mgr_locs):
+            raise AssertionError(
+                "Block placements overlap: some columns assigned to multiple blocks"
+            )
 
     @classmethod
     def from_blocks(cls, blocks: list[Block], axes: list[Index]) -> Self:

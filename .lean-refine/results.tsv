@@ -1,2 +1,3 @@
 commit	ies_score	structural	validated	convention	unguarded	lines_delta	tests	status	description
 1133865db3	0.5385	0	7	5	0	7insertions(+)	-1	keep	categorical codes bounds in _simple_new
+0e0f5f3e1c	0.5385	0	7	5	0	4 insertions(+)	-1	keep	masked array shape check in _simple_new (harness ceiling: init regex fails)
