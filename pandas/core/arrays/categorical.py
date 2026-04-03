@@ -381,6 +381,13 @@ class Categorical(NDArrayBackedExtensionArray, PandasObject, ObjectStringArrayMi
     ) -> Self:
         # NB: This is not _quite_ as simple as the "usual" _simple_new
         codes = coerce_indexer_dtype(codes, dtype.categories)
+        if len(codes) and dtype.categories is not None:
+            if codes.max() >= len(dtype.categories) or codes.min() < -1:
+                raise ValueError(
+                    "codes must be in the range [-1, len(categories)). "
+                    f"Got codes in [{codes.min()}, {codes.max()}] "
+                    f"for {len(dtype.categories)} categories"
+                )
         if dtype.ordered is None:
             dtype = CategoricalDtype._from_fastpath(dtype.categories, ordered=False)
         return super()._simple_new(codes, dtype)
