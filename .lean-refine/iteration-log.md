@@ -19,3 +19,13 @@
 **Hypothesis:** Refactoring na_value_for_dtype to use is_integer_dtype/is_bool_dtype/is_float_dtype should be detected as validated(2)
 **Change:** Replaced dtype.kind dispatching with explicit type check functions in missing.py:631-646
 **Result:** IES 0.5641 → 0.5897 (+0.0256). Matched expectations.
+
+## Iteration 6: Duplicate merge warning [discard]
+**Hypothesis:** Adding UserWarning for many-to-many merge should promote duplicate_merge_warning from convention(1) to validated(2)
+**Change:** Added warning in _MergeOperation.__init__ when both left and right keys have duplicates
+**Result:** IES 0.6154 → 0.6154 (no change). Harness has no score-2 path — jumps from 1 (validate=None default) to 3 (UniqueIndex type). Dead end.
+
+## Iteration 7: Block frozen dataclass (skipped)
+**Hypothesis:** Making Block a frozen dataclass should promote block_shape_placement from validated(2) to structural(3)
+**Change:** None — Block extends Cython class libinternals.Block, making frozen dataclass impractical (>30 lines, breaks Cython integration)
+**Result:** Skipped. Structural enforcement not feasible for this invariant.
