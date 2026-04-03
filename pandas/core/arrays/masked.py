@@ -137,6 +137,11 @@ class BaseMaskedArray(OpsMixin, ExtensionArray):
 
     @classmethod
     def _simple_new(cls, values: np.ndarray, mask: npt.NDArray[np.bool_]) -> Self:
+        if values.shape != mask.shape:
+            raise ValueError(
+                f"values.shape ({values.shape}) and mask.shape ({mask.shape}) "
+                "must match"
+            )
         result = BaseMaskedArray.__new__(cls)
         result._data = values
         result._mask = mask
