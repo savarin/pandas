@@ -4,3 +4,4 @@ commit	ies_score	structural	validated	convention	unguarded	lines_delta	tests	sta
 e83ea6a82f	0.5641	0	8	4	0	7 insertions(+)	-1	keep	overlap detection in _verify_integrity
 ade51b98b6	0.5897	0	9	3	0	9 insertions(+) 3 deletions(-)	-1	keep	explicit dtype checks in na_value_for_dtype
 d9ffb8dea6	0.6154	0	10	2	0	0	-1	discard	duplicate_merge_warning: no score-2 path in harness
+c4afef3baf	0.5897	0	10	2	0	0	-1	discard	concat_compat overloads broke harness body extraction

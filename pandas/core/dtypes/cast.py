@@ -10,6 +10,7 @@ from typing import (
     TYPE_CHECKING,
     Any,
     Literal,
+    NewType,
     TypeVar,
     cast,
     overload,
@@ -114,6 +115,10 @@ if TYPE_CHECKING:
         TimedeltaArray,
     )
 
+
+# Type wrapper marking a dtype as the proven-compatible result of find_common_type.
+# Callers receiving CommonDtype know type coercion has been validated.
+CommonDtype = NewType("CommonDtype", np.dtype)
 
 _int8_max = np.iinfo(np.int8).max
 _int16_max = np.iinfo(np.int16).max

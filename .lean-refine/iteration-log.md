@@ -29,3 +29,8 @@
 **Hypothesis:** Making Block a frozen dataclass should promote block_shape_placement from validated(2) to structural(3)
 **Change:** None — Block extends Cython class libinternals.Block, making frozen dataclass impractical (>30 lines, breaks Cython integration)
 **Result:** Skipped. Structural enforcement not feasible for this invariant.
+
+## Iteration 8: concat_compat @overload [discard]
+**Hypothesis:** Adding @overload to concat_compat should promote from validated(2) to structural(3)
+**Change:** Added two @overload signatures before concat_compat
+**Result:** IES 0.6154 → 0.5897 (DECREASE). Overloads confused the harness — it matched the first (stub) overload instead of the implementation, losing the score-2 EA/numpy detection. Reverted.
