@@ -25,6 +25,9 @@ from pandas.core.dtypes.common import (
     DT64NS_DTYPE,
     TD64NS_DTYPE,
     ensure_object,
+    is_bool_dtype,
+    is_float_dtype,
+    is_integer_dtype,
     is_scalar,
     is_string_or_object_np_dtype,
 )
@@ -633,13 +636,13 @@ def na_value_for_dtype(dtype: DtypeObj, compat: bool = True):
     elif dtype.kind in "mM":
         unit = np.datetime_data(dtype)[0]
         return dtype.type("NaT", unit)
-    elif dtype.kind in "fc":
+    elif is_float_dtype(dtype) or dtype.kind == "c":
         return np.nan
-    elif dtype.kind in "iu":
+    elif is_integer_dtype(dtype):
         if compat:
             return 0
         return np.nan
-    elif dtype.kind == "b":
+    elif is_bool_dtype(dtype):
         if compat:
             return False
         return np.nan

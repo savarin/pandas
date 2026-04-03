@@ -9,3 +9,8 @@
 **Hypothesis:** Adding shape validation in BaseMaskedArray._simple_new should promote masked_array_length from convention(1) to validated(2)
 **Change:** Added `values.shape != mask.shape` check in _simple_new (masked.py:140-144)
 **Result:** IES 0.5385 → 0.5385 (no change). Harness ceiling: init_match regex fails on multiline __init__ signature, so has_length_check stays False. Change is correct but harness can't detect the __init__ side of the invariant.
+
+## Iteration 3: Column partition overlap detection
+**Hypothesis:** Adding set-based overlap detection to _verify_integrity should promote column_coverage_partition from convention(1) to validated(2)
+**Change:** Added overlap check using set(all_mgr_locs) != len(all_mgr_locs) in managers.py:1122-1128
+**Result:** IES 0.5385 → 0.5641 (+0.0256). Matched expectations.
