@@ -194,6 +194,37 @@ def names_compat(meth: F) -> F:
     return cast("F", new_meth)
 
 
+class ValidatedCodes:
+    """Wrapper around code arrays that validates bounds at construction.
+
+    Each code array must contain values in [-1, len(level)) for its
+    corresponding level. -1 indicates a missing value.
+    """
+
+    def __init__(self, codes: list[np.ndarray], levels: list[Index]) -> None:
+        if len(codes) != len(levels):
+            raise ValueError(
+                f"Length of codes ({len(codes)}) must match "
+                f"length of levels ({len(levels)})"
+            )
+        for i, (code, level) in enumerate(zip(codes, levels)):
+            if len(code) and code.max() >= len(level):
+                raise ValueError(
+                    f"On level {i}, code max ({code.max()}) >= "
+                    f"length of level ({len(level)})"
+                )
+            if len(code) and code.min() < -1:
+                raise ValueError(
+                    f"On level {i}, code value ({code.min()}) < -1"
+                )
+        self._codes = codes
+        self._levels = levels
+
+    @property
+    def codes(self) -> list[np.ndarray]:
+        return self._codes
+
+
 @set_module("pandas")
 class MultiIndex(Index):
     """
