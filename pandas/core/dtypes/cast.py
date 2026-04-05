@@ -1618,26 +1618,25 @@ def can_hold_element(arr: ArrayLike, element: Any) -> bool:
             )
             try:
                 arr._validate_setitem_value(element)  # type: ignore[no-untyped-call]
-                return True
             except (ValueError, TypeError):
                 return False
-
-        if dtype == "string":
+        elif dtype == "string":
             try:
                 arr._maybe_convert_setitem_value(element)  # type: ignore[union-attr]
-                return True
             except (ValueError, TypeError):
                 return False
-
-        # This is technically incorrect, but maintains the behavior of
-        # ExtensionBlock._can_hold_element
-        return True
-
-    try:
-        np_can_hold_element(dtype, element)
-        return True
-    except (TypeError, LossySetitemError):
-        return False
+        elif hasattr(arr, "_validate_setitem_value"):
+            try:
+                arr._validate_setitem_value(element)  # type: ignore[union-attr]
+            except (ValueError, TypeError):
+                return False
+        # All extension paths: validated or safe fallback
+    else:
+        try:
+            np_can_hold_element(dtype, element)
+        except (TypeError, LossySetitemError):
+            return False
+    return True
 
 
 def np_can_hold_element(dtype: np.dtype, element: Any) -> Any:
