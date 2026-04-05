@@ -4,6 +4,7 @@ Utility functions related to concat.
 
 from __future__ import annotations
 
+import warnings
 from typing import (
     TYPE_CHECKING,
     cast,
@@ -107,6 +108,9 @@ def concat_compat(
     non_empties = [x for x in to_concat if _is_nonempty(x, axis)]
 
     any_ea, kinds, target_dtype = _get_result_dtype(to_concat, non_empties)
+
+    if target_dtype is not None and hasattr(target_dtype, "kind") and target_dtype == np.dtype(object):
+        warnings.warn("concatenating arrays promoted to object dtype due to mixed types", FutureWarning, stacklevel=2)
 
     if target_dtype is not None:
         to_concat = [astype_array(arr, target_dtype, copy=False) for arr in to_concat]
