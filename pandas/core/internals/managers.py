@@ -2306,12 +2306,12 @@ def create_block_manager_from_blocks(
     consolidate: bool = True,
     verify_integrity: bool = True,
 ) -> BlockManager:
-    # If verify_integrity=False, then caller is responsible for checking
+    # If integrity checking is disabled, then caller is responsible for checking
     #  all(x.shape[-1] == len(axes[1]) for x in blocks)
     #  sum(x.shape[0] for x in blocks) == len(axes[0])
     #  set(x for blk in blocks for x in blk.mgr_locs) == set(range(len(axes[0])))
     #  all(blk.ndim == 2 for blk in blocks)
-    # This allows us to safely pass verify_integrity=False
+    # This allows us to safely skip integrity verification
 
     try:
         mgr = BlockManager(blocks, axes, verify_integrity=verify_integrity)
@@ -2340,8 +2340,8 @@ def create_block_manager_from_column_arrays(
     # assert all(x.ndim == 1 for x in arrays)
     # assert all(len(x) == len(axes[1]) for x in arrays)
     # assert len(arrays) == len(axes[0])
-    # These last three are sufficient to allow us to safely pass
-    #  verify_integrity=False below.
+    # These last three are sufficient to allow us to safely skip
+    #  integrity checking below.
 
     try:
         blocks = _form_blocks(arrays, consolidate, refs)
