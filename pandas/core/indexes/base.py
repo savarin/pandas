@@ -3718,7 +3718,7 @@ class Index(IndexOpsMixin, PandasObject):
         """
         casted_key = self._maybe_cast_indexer(key)
         try:
-            return self._engine.get_loc(casted_key)
+            loc = self._engine.get_loc(casted_key)
         except KeyError as err:
             if isinstance(casted_key, slice) or (
                 isinstance(casted_key, abc.Iterable)
@@ -3732,6 +3732,10 @@ class Index(IndexOpsMixin, PandasObject):
             #  the TypeError.
             self._check_indexing_error(key)
             raise
+        # Verify returned integer location is within bounds
+        if isinstance(loc, int) and loc >= len(self):
+            raise KeyError(key)
+        return loc
 
     @final
     def get_indexer(
