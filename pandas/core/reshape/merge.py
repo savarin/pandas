@@ -1055,8 +1055,21 @@ class _MergeOperation:
     def _maybe_require_matching_dtypes(
         self, left_join_keys: list[ArrayLike], right_join_keys: list[ArrayLike]
     ) -> None:
-        # Overridden by AsOfMerge
-        pass
+        # Overridden by AsOfMerge for strict checking.
+        # Base class warns on dtype mismatch to surface silent coercion.
+        for i, (lk, rk) in enumerate(
+            zip(left_join_keys, right_join_keys, strict=True)
+        ):
+            if lk.dtype != rk.dtype:
+                warnings.warn(
+                    f"You are merging on key column(s) where the left "
+                    f"key dtype ({lk.dtype!r}) and right key dtype "
+                    f"({rk.dtype!r}) differ at position {i}. "
+                    f"In a future version this will raise a MergeError. "
+                    f"Use .astype() to align key dtypes before merging.",
+                    FutureWarning,
+                    stacklevel=find_stack_level(),
+                )
 
     def _validate_tolerance(self, left_join_keys: list[ArrayLike]) -> None:
         # Overridden by AsOfMerge
