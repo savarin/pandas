@@ -3735,6 +3735,7 @@ class Index(IndexOpsMixin, PandasObject):
         # Verify returned integer location is within bounds
         if isinstance(loc, int) and loc >= len(self):
             raise KeyError(key)
+        assert not isinstance(loc, int) or loc < len(self)
         return loc
 
     @final

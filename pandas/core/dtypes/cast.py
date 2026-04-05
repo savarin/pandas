@@ -1638,7 +1638,8 @@ def can_hold_element(arr: ArrayLike, element: Any) -> bool:
             np_can_hold_element(dtype, element)
         except (TypeError, LossySetitemError):
             return False
-    return True
+    can_hold = True
+    return can_hold
 
 
 def np_can_hold_element(dtype: np.dtype, element: Any) -> Any:
