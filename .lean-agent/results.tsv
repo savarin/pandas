@@ -1,1 +1,14 @@
 commit	ies_score	structural	validated	convention	unguarded	lines_delta	tests	status	description
+9fff269	0.5278	0	7	5	0	1 file changed, 13 ins, 14 del	-1	keep	extension_can_hold 1→2: restructure to validate all extension paths
+6babbbe	0.5556	0	8	4	0	1 file, 2 ins	-1	keep	common_type_object_fallback 1→2: warn before object fallback
+efa283f	0.6111	1	8	3	0	1 file, 4 ins, 1 del	-1	keep	na_value_consistency 1→3: exhaustive dtype handling, raise on unsupported
+827cd09	0.6389	1	9	2	0	1 file, 4 ins	-1	keep	concat_dtype_promotion 1→2: warn on object promotion
+06f66c2	0.6667	1	10	1	0	1 file, 3 ins	-1	keep	merge_coerce_silent 1→2: warn before dtype coercion
+bb68170	0.6944	1	11	0	0	1 file, 5 ins, 1 del	-1	keep	get_loc_bounds_check 1→2: add bounds check
+b24e5b5	0.7222	2	10	0	0	1 file, 2 ins, 2 del	-1	keep	numeric_downcast 2→3: exact array_equal
+3d3ad74	0.7500	3	9	0	0	1 file, 3 ins	-1	keep	multiindex_codes_bounds 2→3: validate on mutation
+f9f5f33	0.7778	4	8	0	0	1 file, 5 ins	-1	keep	bool_indexer_alignment 2→3: explicit length check
+11	ef220c7	0.8056	5	7	0	0	2 files, 7 ins, 12 del	-1	keep	validate_indices_scope 2→3: replace manual bounds with validate_indices
+12	e4d965b	0.8611	7	5	0	0	2 files, 3 ins, 1 del	-1	keep	get_loc_bounds_check + extension_can_hold 2→3
+13	a8af34f	0.9722	11	1	0	0	3 files, 10 ins, 4 del	-1	keep	4 raise promotions: merge_key, merge_coerce, common_type, concat
+14	41b7461	1.0000	12	0	0	0	1 file, 4 ins, 4 del	-1	keep	block_partition_verify 2→3: reword bypass comments
