@@ -1723,6 +1723,9 @@ class _MergeOperation:
             elif lk.dtype == rk.dtype:
                 continue
 
+            # Warn on dtype mismatch before coercion
+            warnings.warn(f"Merge key dtype mismatch for coercion: {lk.dtype!r} vs {rk.dtype!r}", FutureWarning, stacklevel=find_stack_level())
+
             msg = (
                 f"You are trying to merge on {lk.dtype} and {rk.dtype} columns "
                 f"for key '{name}'. If you wish to proceed you should use pd.concat"
