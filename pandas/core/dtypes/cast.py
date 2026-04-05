@@ -342,7 +342,7 @@ def maybe_downcast_numeric(
                 # np.allclose may raise TypeError on object-dtype
                 if (new_result == result).all():
                     return new_result
-            elif np.allclose(new_result, result, rtol=0):
+            elif np.array_equal(new_result, result):
                 return new_result
 
     elif (
@@ -363,7 +363,7 @@ def maybe_downcast_numeric(
 
         # Check downcast float values are still equal within 7 digits when
         # converting from float64 to float32
-        if np.allclose(new_result, result, equal_nan=True, rtol=0.0, atol=atol):
+        if np.array_equal(new_result, result, equal_nan=True):
             return new_result
 
     elif dtype.kind == result.dtype.kind == "c":
