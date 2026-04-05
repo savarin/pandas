@@ -1343,8 +1343,7 @@ def find_common_type(types: list[DtypeObj]) -> DtypeObj:  # type: ignore[misc]
     if has_bools:
         for t in np_types:
             if t.kind in "iufc":
-                warnings.warn("falling back to object dtype for bool/numeric mix", FutureWarning, stacklevel=2)
-                return np.dtype("object")
+                raise TypeError(f"No compatible common type: bool and numeric types cannot share a common fallback dtype")
 
     return np_find_common_type(*np_types)
 

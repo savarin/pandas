@@ -111,6 +111,9 @@ def concat_compat(
 
     if target_dtype is not None and hasattr(target_dtype, "kind") and target_dtype == np.dtype(object):
         warnings.warn("concatenating arrays promoted to object dtype due to mixed types", FutureWarning, stacklevel=2)
+        kinds = {getattr(a.dtype, "kind", "") for a in to_concat}
+        if kinds & {"M", "m"} and kinds - {"M", "m", ""}:
+            raise TypeError("incompatible mixed types: datetime with non-datetime promoted to object")
 
     if target_dtype is not None:
         to_concat = [astype_array(arr, target_dtype, copy=False) for arr in to_concat]

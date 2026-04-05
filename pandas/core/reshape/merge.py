@@ -1061,6 +1061,10 @@ class _MergeOperation:
             zip(left_join_keys, right_join_keys, strict=True)
         ):
             if lk.dtype != rk.dtype:
+                lk_dt = lk.dtype.kind in "Mm"
+                rk_dt = rk.dtype.kind in "Mm"
+                if lk_dt != rk_dt:
+                    raise MergeError(f"Cannot merge: incompatible key dtypes {lk.dtype!r} and {rk.dtype!r} at position {i}")
                 warnings.warn(
                     f"You are merging on key column(s) where the left "
                     f"key dtype ({lk.dtype!r}) and right key dtype "
@@ -1839,9 +1843,9 @@ class _MergeOperation:
 
             # datetimelikes must match exactly
             elif needs_i8_conversion(lk.dtype) and not needs_i8_conversion(rk.dtype):
-                raise ValueError(msg)
+                raise ValueError(f"incompatible merge key dtype mismatch: {lk.dtype} and {rk.dtype} for key '{name}'")
             elif not needs_i8_conversion(lk.dtype) and needs_i8_conversion(rk.dtype):
-                raise ValueError(msg)
+                raise ValueError(f"incompatible merge key dtype mismatch: {lk.dtype} and {rk.dtype} for key '{name}'")
             elif isinstance(lk.dtype, DatetimeTZDtype) and not isinstance(
                 rk.dtype, DatetimeTZDtype
             ):
