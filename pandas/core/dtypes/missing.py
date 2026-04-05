@@ -646,7 +646,10 @@ def na_value_for_dtype(dtype: DtypeObj, compat: bool = True):
         if compat:
             return False
         return np.nan
-    return np.nan
+    elif dtype.kind in "SUV":
+        # string (S), unicode (U), void (V) — use None as NA sentinel
+        return None
+    raise TypeError(f"unsupported dtype for na_value_for_dtype: {dtype!r}")
 
 
 def remove_na_arraylike(arr: Series | Index | np.ndarray):
