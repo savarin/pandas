@@ -1325,6 +1325,7 @@ def find_common_type(types: list[DtypeObj]) -> DtypeObj:  # type: ignore[misc]
                 res = t._get_common_dtype(types)
                 if res is not None:
                     return res
+        warnings.warn("falling back to object dtype for incompatible ExtensionDtypes", FutureWarning, stacklevel=2)
         return np.dtype("object")
 
     # At this point, all types are np.dtype (ExtensionDtype was handled above)
@@ -1342,6 +1343,7 @@ def find_common_type(types: list[DtypeObj]) -> DtypeObj:  # type: ignore[misc]
     if has_bools:
         for t in np_types:
             if t.kind in "iufc":
+                warnings.warn("falling back to object dtype for bool/numeric mix", FutureWarning, stacklevel=2)
                 return np.dtype("object")
 
     return np_find_common_type(*np_types)
