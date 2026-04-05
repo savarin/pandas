@@ -141,7 +141,10 @@ from pandas.core.construction import (
     sanitize_masked_array,
 )
 from pandas.core.generic import NDFrame
-from pandas.core.indexers import check_key_length
+from pandas.core.indexers import (
+    check_key_length,
+    validate_indices,
+)
 from pandas.core.indexes.api import (
     DatetimeIndex,
     Index,

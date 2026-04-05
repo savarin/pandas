@@ -74,6 +74,7 @@ from pandas.core.indexers import (
     is_list_like_indexer,
     is_scalar_indexer,
     length_of_indexer,
+    validate_indices,
 )
 from pandas.core.indexes.api import (
     Index,
@@ -2157,17 +2158,8 @@ class _iLocIndexer(_LocationIndexer):
             if not is_numeric_dtype(arr.dtype):
                 raise IndexError(f".iloc requires numeric indexers, got {arr}")
 
-            if len(arr):
-                if isinstance(arr.dtype, ExtensionDtype):
-                    arr_max = arr._reduce("max")
-                    arr_min = arr._reduce("min")
-                else:
-                    arr_max = np.max(arr)
-                    arr_min = np.min(arr)
-
-                # check that the key does not exceed the maximum size
-                if arr_max >= len_axis or arr_min < -len_axis:
-                    raise IndexError("positional indexers are out-of-bounds")
+            if len(arr) and not isinstance(arr.dtype, ExtensionDtype):
+                validate_indices(arr.astype(np.intp, copy=False), len_axis)
         else:
             raise ValueError(f"Can only index by location with a [{self._valid_types}]")
 
