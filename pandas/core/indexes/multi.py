@@ -1297,6 +1297,9 @@ class MultiIndex(Index):
         idx = self._view()
         idx._reset_identity()
         idx._set_codes(codes, level=level, verify_integrity=verify_integrity)
+        if verify_integrity:
+            # Re-validate codes bounds via _verify_integrity after mutation
+            idx._verify_integrity()
         return idx
 
     # --------------------------------------------------------------------
